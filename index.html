@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CODE BLOOM — a living garden of 3D tulips grown from ASCII characters and code." />
+    <meta name="theme-color" content="#0a050d" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+    <title>CODE BLOOM — A Digital Garden, Written in Code</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas" aria-label="Interactive 3D ASCII tulip garden" role="img"></canvas>
+
+      <div class="overlay" id="overlay">
+        <header class="masthead">
+          <div class="logo" aria-label="Code Bloom">
+            <span class="logo-mark" aria-hidden="true">✦</span>
+            <span class="logo-text">CODE BLOOM</span>
+          </div>
+          <p class="subtitle">A DIGITAL GARDEN, WRITTEN IN CODE</p>
+        </header>
+
+        <div class="hud hud-left">
+          <div class="status-block">
+            <span class="status-label">GARDEN STATUS</span>
+            <span class="status-value" id="status-value">
+              <span class="status-dot" id="status-dot"></span>
+              <span id="status-text">BLOOMING</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hud hud-right">
+          <div class="hint" id="hint">
+            <span class="hint-desktop">drag to orbit &middot; scroll to zoom</span>
+            <span class="hint-touch">drag to orbit &middot; pinch to zoom</span>
+          </div>
+        </div>
+
+        <footer class="controls-bar">
+          <p class="tagline">EVERY PETAL IS MADE OF CODE.</p>
+          <div class="controls" role="group" aria-label="Garden controls">
+            <button class="btn" id="btn-bloom" type="button" title="Replay the blooming animation">
+              <span class="btn-icon" aria-hidden="true">&#8634;</span>
+              <span class="btn-label">BLOOM AGAIN</span>
+            </button>
+            <button class="btn" id="btn-rotate" type="button" aria-pressed="true" title="Toggle automatic rotation">
+              <span class="btn-icon" aria-hidden="true">&#9678;</span>
+              <span class="btn-label">AUTO ROTATE</span>
+            </button>
+            <button class="btn" id="btn-reset" type="button" title="Reset camera to default view">
+              <span class="btn-icon" aria-hidden="true">&#8982;</span>
+              <span class="btn-label">RESET CAMERA</span>
+            </button>
+            <button class="btn" id="btn-pause" type="button" aria-pressed="false" title="Pause or resume the animation">
+              <span class="btn-icon" id="pause-icon" aria-hidden="true">&#10074;&#10074;</span>
+              <span class="btn-label" id="pause-label">PAUSE</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+
+      <div class="loading" id="loading" aria-live="polite">
+        <div class="loading-inner">
+          <div class="loading-mark">&#10047;</div>
+          <div class="loading-text">growing something beautiful...</div>
+          <div class="loading-bar"><div class="loading-bar-fill" id="loading-fill"></div></div>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="noscript">
+          <h1>CODE BLOOM</h1>
+          <p>This living ASCII garden needs JavaScript to bloom. Please enable JavaScript and reload.</p>
+        </div>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
